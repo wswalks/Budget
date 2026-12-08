@@ -9,3 +9,5 @@
 ## 1.5.2 - 2026-02-03
 - Help document updated
 - app renamed to SIMPLE BUDGET TRACKER
+## 4.0.0 - 2026-08-12
+- changed username from ahspence53 to wswalks
