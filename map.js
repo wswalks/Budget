@@ -162,6 +162,9 @@ function showRoute(feature, marker) {
     if (requestId !== routeRequest) return;
 
     activeRoute = event.target.addTo(map);
+console.log('Walk:', p.walkNumber, p.name);
+console.log('GPX bounds:', event.target.getBounds().toBBoxString());
+console.log('Map size:', map.getSize());
 
     // Allow the map display to settle before zooming to the GPX route.
     requestAnimationFrame(() => {
