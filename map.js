@@ -132,7 +132,7 @@ function openWalkFromUrl() {
   }
 
   map.setView(match.marker.getLatLng(), 15);
-showRoute(match.feature, match.marker);
+  showRoute(match.feature, match.marker);
 }
 
 function showRoute(feature, marker) {
@@ -162,9 +162,6 @@ function showRoute(feature, marker) {
     if (requestId !== routeRequest) return;
 
     activeRoute = event.target.addTo(map);
-console.log('Walk:', p.walkNumber, p.name);
-console.log('GPX bounds:', event.target.getBounds().toBBoxString());
-console.log('Map size:', map.getSize());
 
     // Allow the map display to settle before zooming to the GPX route.
     requestAnimationFrame(() => {
@@ -213,8 +210,15 @@ fetch('walks-data.geojson')
   .then(async data => {
     const availableGpxNumbers = await findAvailableGpxFiles(data.features);
     allWalksBounds = L.geoJSON(data).getBounds();
-    if (allWalksBounds.isValid()) {
-      map.fitBounds(allWalksBounds, { padding: [28, 28], maxZoom: 11 });
+
+    // Only show the full map when no individual walk was requested in the URL.
+    const urlParams = new URLSearchParams(window.location.search);
+    if (!urlParams.has('walk') && allWalksBounds.isValid()) {
+      map.fitBounds(allWalksBounds, {
+        padding: [28, 28],
+        maxZoom: 11,
+        animate: false
+      });
     }
 
     const years = [...new Set(data.features.map(f => String(f.properties.year)))].sort();
@@ -283,8 +287,8 @@ fetch('walks-data.geojson')
 
     walkCluster.addLayers(allMarkers);
     
-    statusEl.textContent = `${total} walk markers loaded across ${years.length} yearly layers. Zoom into 'clustered' layers to see walk pins. Select a marker to try its GPX track.`
-openWalkFromUrl();
+    statusEl.textContent = `${total} walk markers loaded across ${years.length} yearly layers. Zoom into 'clustered' layers to see walk pins. Select a marker to try its GPX track.`;
+    openWalkFromUrl();
   })
 
 
